@@ -50,18 +50,27 @@ public class simple_drive extends LinearOpMode {
                 }
             }
 
-            // Mover Control (Left Bumper: 85% power)
+            // Mover Control (Left Bumper: 85% power + servos at 100%)
             if (robot.mover != null) {
                 if (gamepad1.left_bumper) {
                     robot.mover.setPower(0.85);
+                    if (robot.servo1 != null) robot.servo1.setPower(1.0);
+                    if (robot.servo2 != null) robot.servo2.setPower(1.0);
+                    if (robot.servo2Standard != null) robot.servo2Standard.setPosition(1.0);
                 } else {
                     robot.mover.setPower(0.0);
+                    if (robot.servo1 != null) robot.servo1.setPower(0.0);
+                    if (robot.servo2 != null) robot.servo2.setPower(0.0);
+                    if (robot.servo2Standard != null) robot.servo2Standard.setPosition(0.0);
                 }
             }
 
             telemetry.addData("Drive Mode", "Robot-Centric (Simple Drive)");
             telemetry.addData("Motor Powers", "LF: %.2f | LB: %.2f | RF: %.2f | RB: %.2f", lfPower, lbPower, rfPower, rbPower);
             telemetry.addData("Stick Inputs", "rotX (Strafe): %.2f | rotY (Drive): %.2f | rx (Turn): %.2f", rotX, rotY, rx);
+            telemetry.addData("Servos Status", "servo1: %s | servo2: %s", 
+                (robot.servo1 != null ? "Found (CR)" : "MISSING"), 
+                (robot.servo2 != null ? "Found (CR)" : (robot.servo2Standard != null ? "Found (Standard)" : "MISSING")));
             telemetry.update();
             sleep(10);
         }

@@ -18,12 +18,12 @@ public class ParkSimple extends LinearOpMode {
         waitForStart();
 
         if (opModeIsActive()) {
-            // Drive forward at 50% power for 1 second (1000 ms)
+            // Drive forward at 50% power for 0.5 second (500 ms)
             setDrivePower(0.5, 0.5, 0.5, 0.5);
             telemetry.addData("Status", "Driving Forward...");
             telemetry.update();
 
-            sleep(1000);
+            sleep(500);
 
             // Stop all motors
             setDrivePower(0, 0, 0, 0);

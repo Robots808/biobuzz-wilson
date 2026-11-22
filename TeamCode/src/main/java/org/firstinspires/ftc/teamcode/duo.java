@@ -145,12 +145,8 @@ public class duo extends LinearOpMode {
             robot.rightFront.setPower((rotY - rotX - rx) / denominator);
             robot.rightBack.setPower((rotY + rotX - rx) / denominator);
 
-            // Gamepad 2: Intake Controls
-            if (gamepad2.b) {
-                robot.intake.setPower(-1.0);
-            } else {
-                robot.intake.setPower(gamepad2.left_trigger - gamepad2.right_trigger);
-            }
+            // Gamepad 2: Intake Controls (Triggers only)
+            robot.intake.setPower(gamepad2.left_trigger - gamepad2.right_trigger);
 
             // Gamepad 2: Pollenlauncher Control (Button A: 70% power)
             if (robot.pollenlauncher != null) {
@@ -161,19 +157,25 @@ public class duo extends LinearOpMode {
                 }
             }
 
-            // Gamepad 2: Mover Control (Left Bumper: 85% power + servos at 100%)
+            // Gamepad 2: Mover Control (Left Bumper: 85% power)
             if (robot.mover != null) {
                 if (gamepad2.left_bumper) {
                     robot.mover.setPower(0.85);
-                    if (robot.servo1 != null) robot.servo1.setPower(1.0);
-                    if (robot.servo2 != null) robot.servo2.setPower(1.0);
-                    if (robot.servo2Standard != null) robot.servo2Standard.setPosition(1.0);
                 } else {
                     robot.mover.setPower(0.0);
-                    if (robot.servo1 != null) robot.servo1.setPower(0.0);
-                    if (robot.servo2 != null) robot.servo2.setPower(0.0);
-                    if (robot.servo2Standard != null) robot.servo2Standard.setPosition(0.0);
                 }
+            }
+
+            // Servos Control (Run at 100% when Button B OR Left Bumper OR Right Trigger is pressed)
+            boolean runServos = gamepad2.b || gamepad2.left_bumper;
+            if (runServos) {
+                if (robot.servo1 != null) robot.servo1.setPower(1.0);
+                if (robot.servo2 != null) robot.servo2.setPower(1.0);
+                if (robot.servo2Standard != null) robot.servo2Standard.setPosition(1.0);
+            } else {
+                if (robot.servo1 != null) robot.servo1.setPower(0.0);
+                if (robot.servo2 != null) robot.servo2.setPower(0.0);
+                if (robot.servo2Standard != null) robot.servo2Standard.setPosition(0.0);
             }
 
             telemetry.addData("Control Mode", "Duo (Driver 1: Drive | Driver 2: Mechanisms)");

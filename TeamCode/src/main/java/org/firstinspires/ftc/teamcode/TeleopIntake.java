@@ -186,18 +186,24 @@ public class TeleopIntake extends LinearOpMode {
             // Pollenlauncher Control (Button A: 85% power)
             if (robot.pollenlauncher != null) {
                 if (gamepad1.a) {
-                    robot.pollenlauncher.setPower(0.85);
+                    robot.pollenlauncher.setPower(0.70);
                 } else {
                     robot.pollenlauncher.setPower(0.0);
                 }
             }
 
-            // Mover Control (Left Bumper: 85% power)
+            // Mover Control (Left Bumper: 85% power + servos at 100%)
             if (robot.mover != null) {
                 if (gamepad1.left_bumper) {
                     robot.mover.setPower(0.85);
+                    if (robot.servo1 != null) robot.servo1.setPower(1.0);
+                    if (robot.servo2 != null) robot.servo2.setPower(1.0);
+                    if (robot.servo2Standard != null) robot.servo2Standard.setPosition(1.0);
                 } else {
                     robot.mover.setPower(0.0);
+                    if (robot.servo1 != null) robot.servo1.setPower(0.0);
+                    if (robot.servo2 != null) robot.servo2.setPower(0.0);
+                    if (robot.servo2Standard != null) robot.servo2Standard.setPosition(0.0);
                 }
             }
 

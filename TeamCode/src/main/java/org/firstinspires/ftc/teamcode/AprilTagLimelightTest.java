@@ -4,12 +4,14 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.IMU;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
+@Disabled
 @Autonomous(name = "AprilTag Limelight Auto Test", group = "Test")
 public class AprilTagLimelightTest extends LinearOpMode {
     private Limelight3A limelight;
@@ -23,8 +25,8 @@ public class AprilTagLimelightTest extends LinearOpMode {
         try {
             imu = hardwareMap.get(IMU.class, "imu");
             RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(
-                    RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                    RevHubOrientationOnRobot.UsbFacingDirection.LEFT);
+                    RevHubOrientationOnRobot.LogoFacingDirection.RIGHT,
+                    RevHubOrientationOnRobot.UsbFacingDirection.UP);
             imu.initialize(new IMU.Parameters(revHubOrientationOnRobot));
         } catch (Exception e) {
             telemetry.addData("IMU", "Not found or failed to init");
