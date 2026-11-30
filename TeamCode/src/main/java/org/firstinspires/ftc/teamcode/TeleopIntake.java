@@ -55,18 +55,18 @@ public class TeleopIntake extends LinearOpMode {
             double y = gamepadY;
             double rx = gamepadRX;
 
-            // Auto-Align to ID 24 (Hold button X)
+            // Auto-Align to ID (Hold button Y)
             boolean isAutoAlign = false;
-            if (!gamepad1.x) {
+            if (!gamepad1.y) {
                 alignDone = false; // Reset lock when button is released
             }
 
-            if (gamepad1.x && !alignDone && robot.limelight != null) {
+            if (gamepad1.y && !alignDone && robot.limelight != null) {
                 LLResult result = robot.limelight.getLatestResult();
                 if (result != null && result.isValid()) {
                     List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
                     for (LLResultTypes.FiducialResult tag : fiducials) {
-                        if (tag.getFiducialId() == 24) {
+                        if (tag.getFiducialId() == 38) {
                             isAutoAlign = true;
                             Pose3D tagPose = tag.getTargetPoseRobotSpace();
                             

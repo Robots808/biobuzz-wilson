@@ -48,7 +48,7 @@ public class AutonomousAprilTag extends LinearOpMode {
                 if (result != null && result.isValid()) {
                     List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
                     for (LLResultTypes.FiducialResult tag : fiducials) {
-                        if (tag.getFiducialId() == 24) {
+                        if (tag.getFiducialId() == 38) {
                             tag24Found = true;
                             Pose3D tagPose = tag.getTargetPoseRobotSpace();
                             

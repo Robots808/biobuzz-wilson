@@ -46,18 +46,18 @@ public class duo extends LinearOpMode {
             double y = gamepadY;
             double rx = gamepadRX;
 
-            // Auto-Align to ID 24 (Hold button X on Gamepad 1)
+            // Auto-Align to ID (Hold button Y on Gamepad 1)
             boolean isAutoAlign = false;
-            if (!gamepad1.x) {
+            if (!gamepad1.y) {
                 alignDone = false; // Reset lock when button is released
             }
 
-            if (gamepad1.x && !alignDone && robot.limelight != null) {
+            if (gamepad1.y && !alignDone && robot.limelight != null) {
                 LLResult result = robot.limelight.getLatestResult();
                 if (result != null && result.isValid()) {
                     List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
                     for (LLResultTypes.FiducialResult tag : fiducials) {
-                        if (tag.getFiducialId() == 24) {
+                        if (tag.getFiducialId() == 38) {
                             isAutoAlign = true;
                             Pose3D tagPose = tag.getTargetPoseRobotSpace();
                             
@@ -148,10 +148,10 @@ public class duo extends LinearOpMode {
             // Gamepad 2: Intake Controls (Triggers only)
             robot.intake.setPower(gamepad2.left_trigger - gamepad2.right_trigger);
 
-            // Gamepad 2: Pollenlauncher Control (Button A: 70% power)
+            // Gamepad 2: Pollenlauncher Control (Button A: 50% power)
             if (robot.pollenlauncher != null) {
                 if (gamepad2.a) {
-                    robot.pollenlauncher.setPower(0.70);
+                    robot.pollenlauncher.setPower(0.53);
                 } else {
                     robot.pollenlauncher.setPower(0.0);
                 }
