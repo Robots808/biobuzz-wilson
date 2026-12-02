@@ -55,18 +55,47 @@ public class TeleopIntake extends LinearOpMode {
             double y = gamepadY;
             double rx = gamepadRX;
 
-            // Auto-Align to ID (Hold button Y)
+            // Auto-Align (Hold R1 for Tag 38, L1 for Tag 44)
             boolean isAutoAlign = false;
-            if (!gamepad1.y) {
-                alignDone = false; // Reset lock when button is released
+            int targetTagId = 0;
+
+            if (!gamepad1.right_bumper && !gamepad1.left_bumper) {
+                alignDone = false; // Reset lock when buttons are released
             }
 
-            if (gamepad1.y && !alignDone && robot.limelight != null) {
+            if (gamepad1.right_bumper || gamepad1.left_bumper) {
+                if (gamepad1.right_bumper) targetTagId = 38;
+                if (gamepad1.left_bumper) targetTagId = 44;
+
+                telemetry.addData("Auto-Align", "Targeting ID %d", targetTagId);
+                if (robot.limelight == null) {
+                    telemetry.addLine("STATUS: Limelight is NULL (Check Driver Hub config name 'limelight')");
+                } else {
+                    LLResult result = robot.limelight.getLatestResult();
+                    if (result == null || !result.isValid()) {
+                        telemetry.addLine("STATUS: No valid result from Limelight");
+                    } else {
+                        List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
+                        if (fiducials.isEmpty()) {
+                            telemetry.addLine("STATUS: Valid result, but 0 tags detected");
+                        } else {
+                            for (LLResultTypes.FiducialResult tag : fiducials) {
+                                telemetry.addData("Seen Tag ID", tag.getFiducialId());
+                            }
+                        }
+                    }
+                }
+            }
+
+            if ((gamepad1.right_bumper || gamepad1.left_bumper) && !alignDone && robot.limelight != null) {
+                if (gamepad1.right_bumper) targetTagId = 38;
+                if (gamepad1.left_bumper) targetTagId = 44;
+
                 LLResult result = robot.limelight.getLatestResult();
                 if (result != null && result.isValid()) {
                     List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
                     for (LLResultTypes.FiducialResult tag : fiducials) {
-                        if (tag.getFiducialId() == 38) {
+                        if (tag.getFiducialId() == targetTagId) {
                             isAutoAlign = true;
                             Pose3D tagPose = tag.getTargetPoseRobotSpace();
                             
